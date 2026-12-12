@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Each family's plan. Only someone signed in to that account can read or change it.
+    match /families/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['v', 'at', 'device', 'json'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 900000;
+    }
+
+    // Pilot check-ins. A signed-in family can send one. Nobody can read them through the app;
+    // the site owner reads them in the Firebase console.
+    match /checkins/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'at', 'family', 'inviter', 'text'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() < 20000;
+    }
+
+    // Everything else is closed.
+  }
+}
