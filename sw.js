@@ -1,6 +1,6 @@
 // Lets the plan open without a signal. Pages come from the network when possible, so updates arrive;
 // the saved copy is used only when the phone is offline. Sign-in and database traffic is never touched.
-const CACHE = 'ftc-4de3c07724';
+const CACHE = 'ftc-4b5f0a5641';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

@@ -32,7 +32,7 @@
    and a ribbon for each theme. Serif is for words said aloud; sans is for notes to the parent. */
 :root{
   --bg:#EDF0F4; --surface:#FFFFFF; --surface2:#F1F3F7; --raise:#FFFFFF; --ink:#18202C; --muted:#566275; --line:#DCE1E8; --edge:rgba(30,58,95,.09);
-  --field:#8A95A6;
+  --field:#8A95A6; --head:#1E3A5F; --headrule:rgba(184,145,60,.38);
   --rubric:#A12B2B; --gold:#B8913C; --ok:#22704A; --okbg:#E4F1E9; --okink:#1C5A3B; --warnbg:#FBF2DA; --warnink:#5A4200; --warnline:#C9A44F;
   --btn:#1E3A5F; --btnink:#FFFFFF; --btnedge:rgba(255,255,255,.16); --focus:#2F6FED; --shade:rgba(12,20,32,.5);
   --cloth:#1E3A5F; --clothink:#F5F0E4; --clothmuted:#B9C5D6; --gilt:#E8CD85; --giltline:rgba(232,205,133,.5);
@@ -43,7 +43,7 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0C131E; --surface:#141D2B; --surface2:#1B2636; --raise:#26344A; --ink:#ECE5D6; --muted:#A3ADBC; --line:#28354A; --edge:rgba(255,255,255,.06);
-    --field:#5F6D82;
+    --field:#5F6D82; --head:#E6CB86; --headrule:rgba(223,192,120,.3);
     --rubric:#F08A7E; --gold:#D9B868; --ok:#76CC98; --okbg:#13301F; --okink:#A6E3BE; --warnbg:#372B0C; --warnink:#F3DFA2; --warnline:#B8913C;
     --btn:#E3C67C; --btnink:#14203A; --btnedge:rgba(255,255,255,.35); --focus:#8AB4FF; --shade:rgba(0,0,0,.62);
     --cloth:#101A2A; --clothink:#ECE5D6; --clothmuted:#9DA9BB; --gilt:#DFC078; --giltline:rgba(223,192,120,.32);
@@ -52,7 +52,7 @@
 }
 :root[data-theme="dark"]{
   --bg:#0C131E; --surface:#141D2B; --surface2:#1B2636; --raise:#26344A; --ink:#ECE5D6; --muted:#A3ADBC; --line:#28354A; --edge:rgba(255,255,255,.06);
-  --field:#5F6D82;
+  --field:#5F6D82; --head:#E6CB86; --headrule:rgba(223,192,120,.3);
   --rubric:#F08A7E; --gold:#D9B868; --ok:#76CC98; --okbg:#13301F; --okink:#A6E3BE; --warnbg:#372B0C; --warnink:#F3DFA2; --warnline:#B8913C;
   --btn:#E3C67C; --btnink:#14203A; --btnedge:rgba(255,255,255,.35); --focus:#8AB4FF; --shade:rgba(0,0,0,.62);
   --cloth:#101A2A; --clothink:#ECE5D6; --clothmuted:#9DA9BB; --gilt:#DFC078; --giltline:rgba(223,192,120,.32);
@@ -87,7 +87,10 @@ h1,h2,h3,p{margin:0}
 /* ---- pieces ---- */
 .card{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:16px;min-width:0;box-shadow:var(--lift)}
 .card.flat{background:none;border:1px dashed var(--line);box-shadow:none}
-.card h2{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.005em;text-wrap:balance}
+.card h2{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.2;letter-spacing:-.008em;color:var(--head);text-wrap:balance}
+/* a card's title stands on a gilt rule that fades across the card */
+.card > h2:first-child,.card > .rub:first-child + h2,.card > .row:first-child > h2:only-child,.card > div:first-child > .rub:first-child + h2{padding-bottom:11px;background:linear-gradient(90deg,var(--gold) 0,var(--headrule) 40%,transparent 100%) left bottom/100% 1px no-repeat}
+.card:not(.stack) > h2:first-child{margin-bottom:4px}
 .card h3{font-size:15px;font-weight:700}
 .stack{display:flex;flex-direction:column;gap:10px;min-width:0}
 .stack.tight{gap:6px}
@@ -103,9 +106,9 @@ h1,h2,h3,p{margin:0}
 .verse{font-family:var(--serif);font-size:19px;line-height:1.55}
 .verse-ref{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:6px}
 a.ref{color:var(--rubric);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:600;white-space:nowrap}
-.sec{font-family:var(--serif);font-size:25px;font-weight:500;line-height:1.15;letter-spacing:-.01em;margin-top:8px;text-wrap:balance}
-.sec::before{content:"";display:block;width:26px;height:2px;border-radius:2px;background:var(--gold);margin-bottom:10px}
-.sec-sub{color:var(--muted);font-size:14.5px;margin-top:2px}
+.sec{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.12;letter-spacing:-.014em;color:var(--head);margin-top:10px;text-wrap:balance}
+.sec::before{content:"";display:block;width:34px;height:3px;border-radius:2px;background:var(--gold);margin-bottom:11px}
+.sec-sub{color:var(--muted);font-size:15px;margin-top:4px}
 hr.rule{border:0;border-top:1px solid var(--line);margin:4px 0}
 /* the opening verse, with a red initial as in old Bibles */
 .opening .verse::first-letter{float:left;font-size:3.35em;line-height:.82;font-weight:600;color:var(--rubric);padding:5px 4px 0 0}
@@ -233,7 +236,7 @@ details.acc > .acc-b{padding:0 0 14px}
 /* overlay */
 .shade{position:fixed;inset:0;z-index:50;background:var(--shade);display:flex;align-items:flex-end;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .dlg{background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:20px;padding:20px;width:100%;max-width:520px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}
-.dlg h2{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.2}
+.dlg h2{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2;color:var(--head)}
 .dlg .acts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 @media (min-width:560px){.shade{align-items:center}}
 .toast{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--btn);color:var(--btnink);border-radius:12px;padding:10px 14px;font-size:14.5px;font-weight:600;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px);box-shadow:0 12px 28px -12px rgba(0,0,0,.55)}
@@ -832,7 +835,7 @@ function nudgesHtml(p) {
   }
   if (out.length < 2 && d.getDate() <= 7 && sn.monthly !== periodId('month', d) && !S.goals[periodId('month', d)]) nudge('monthly', '<b>A new month.</b> Set aside an hour for your monthly meeting and three goals.', 'Open monthly meeting', 'data-go="t-monthly"');
   if (out.length < 2 && age <= 3 && !sn.intro) nudge('intro', '<b>Start here.</b> Gather ' + ({ breakfast: 'at breakfast', dinner: 'at dinner', bedtime: 'at bedtime', other: 'at the time you chose' })[S.cfg.anchor] + ', follow the steps below, and tap “We worshiped today.” That is the whole plan. Everything else is here for when you need it.', '', '', 'ok');
-  if (out.length < 2 && DATA.site && navigator.standalone === false && !sn.install && (sn.intro || age >= 1)) nudge('install', '<b>Put it on your Home Screen.</b> In Safari, tap the Share button, then “Add to Home Screen.” It opens like an app. You will sign in once more there.', '', '');
+  if (out.length < 2 && DATA.site && navigator.standalone === false && !sn.install && (sn.intro || age >= 1)) nudge('install', '<b>Put it on your Home Screen.</b> In Safari, tap ⋯ beside the address bar, then Share, then “Add to Home Screen.” (On older iPhones, tap the Share button at the bottom.) It opens like an app. You will sign in once more there.', '', '');
   if (out.length < 2 && !DATA.site && age <= 3 && !sn.home && (sn.intro || age >= 1)) nudge('home', '<b>Keep this one tap away.</b> ' + (STANDALONE ? 'Bookmark this page or add it to your home screen.' : 'Pin or bookmark this page so it is easy to open at the same time each day.'), '', '');
   return out.slice(0, 2).join('');
 }
@@ -864,11 +867,11 @@ VIEWS.today = function () {
   out += '<section class="card stack">' +
     (done ? '<div class="btn done block" role="status">' + (done === 2 ? 'We did the 60-second version today' : 'We worshiped today') + '</div><p class="center small"><button type="button" class="link" data-act="undo-done">Undo</button></p>'
       : '<button type="button" class="btn block" data-act="done" data-k="1">We worshiped today</button><button type="button" class="btn ghost block" data-act="short">Only a minute? Do the 60-second version</button>') + heatHtml() + (signedIn() ? '<p class="tiny muted" data-sync-line role="status">' + esc(syncText()) + '</p>' : '') + '</section>';
-  out += '<section class="card stack"><p class="rub">This week’s practice</p>' + chkRow('prac:' + p.seq + ':' + p.wk, esc(w.d), true) +
+  out += '<section class="card stack"><h2>This week’s practice</h2>' + chkRow('prac:' + p.seq + ':' + p.wk, esc(w.d), true) +
     '<div class="row"><button type="button" class="btn quiet" data-go="t-help">Help, my child just…</button><button type="button" class="btn quiet" data-go="card">Week card</button></div></section>';
   if (c.kids.length) out += '<section class="card"><h2>This week for each child</h2><div class="list">' + kidsThisWeek(p, true) + '</div></section>';
   if (couple()) out += '<section class="card"><details class="acc" data-id="marriage"><summary><span><span class="rub">Marriage</span><br>For the two of you this week</span></summary><div class="acc-b">' + marriageHtml(p, true) + '</div></details></section>';
-  if (c.focus.length) out += '<section class="card stack"><p class="rub">What we are working on</p><div class="chips">' + c.focus.map(function (id) { var s = struggleById(id); return s ? '<button type="button" class="chip" data-go="q-' + s.id + '">' + esc(s.name) + '</button>' : ''; }).join('') + '</div></section>';
+  if (c.focus.length) out += '<section class="card stack"><h2>What we are working on</h2><div class="chips">' + c.focus.map(function (id) { var s = struggleById(id); return s ? '<button type="button" class="chip" data-go="q-' + s.id + '">' + esc(s.name) + '</button>' : ''; }).join('') + '</div></section>';
   return out;
 };
 ACT.length = function (el) { S.cfg.length = el.getAttribute('data-k'); save(); rerender(); };
@@ -956,9 +959,9 @@ VIEWS.week = function () {
   var p = { block: b, week: w, wk: wk, mi: wk < 4 ? 0 : 1, seq: t.seq, from: t.from > d ? t.from : d }, out = '';
   out += '<section class="cover" style="--cover:' + b.color + '"><p class="rub">' + esc(b.name) + ', week ' + (wk + 1) + ' of 8</p><h1>' + esc(w.f) + '</h1></section>';
   out += '<section class="card">' + worshipSteps(b, w, 'full', false) + '</section>';
-  out += '<section class="card stack"><p class="rub">This week’s practice</p><p>' + esc(w.d) + '</p></section>';
+  out += '<section class="card stack"><h2>This week’s practice</h2><p>' + esc(w.d) + '</p></section>';
   if (S.cfg.kids.length) out += '<section class="card"><h2>For each child</h2><div class="list">' + kidsThisWeek(p, false) + '</div></section>';
-  if (couple()) out += '<section class="card stack"><p class="rub">Marriage</p>' + marriageHtml(p, false) + '</section>';
+  if (couple()) out += '<section class="card stack"><h2>Marriage</h2>' + marriageHtml(p, false) + '</section>';
   out += '<div class="row">' + (wk > 0 ? '<button type="button" class="btn quiet" data-go="w-' + bi + '-' + (wk - 1) + '">Previous week</button>' : '') + (wk < 7 ? '<button type="button" class="btn quiet" data-go="w-' + bi + '-' + (wk + 1) + '">Next week</button>' : '') + '</div>';
   return out;
 };
@@ -971,7 +974,7 @@ VIEWS.card = function () { // one page to print or screenshot for the fridge
     var T = t === 'baby' ? DATA.tracks.baby : DATA.tracks[b.id][t];
     return '<div style="padding:10px 0"><b>' + esc(k.name) + '</b><br>' + rich(T.ch[p.wk], k.name) + '</div>';
   }).join('');
-  if (rows) out += '<section class="card"><p class="rub">This week for each child</p><div class="list">' + rows + '</div></section>';
+  if (rows) out += '<section class="card"><h2>This week for each child</h2><div class="list">' + rows + '</div></section>';
   out += STANDALONE ? '<button type="button" class="btn block no-print" data-act="print">Print this card</button>' : '<p class="note no-print">To put this on the fridge, take a screenshot of this page and print it.</p>';
   return out;
 };
@@ -1050,12 +1053,12 @@ function catechismHtml() {
   var known = catCount(info), wk = catThisWeek(info);
   out += '<section class="card stack"><div><p class="rub">Catechism</p><h2>' + esc(info.name) + '</h2>' + (info.about ? '<p class="small muted">' + esc(info.about) + '</p>' : '') + '</div><div class="bar" role="img" aria-label="' + known + ' of ' + info.total + ' known"><i style="width:' + Math.round(known / info.total * 100) + '%"></i></div><p class="small muted">' + known + ' of ' + info.total + ' known by everyone · ' + plural(S.cfg.pace, 'new question') + ' a week</p></section>';
   if (info.own) {
-    out += '<section class="card stack"><p class="rub">This week</p><p>' + (wk.fresh.length ? 'New: ' + wk.fresh.map(function (n) { return 'Q' + n; }).join(', ') : 'Every question is known.') + (wk.review.length ? '<br>Review: ' + wk.review.map(function (n) { return 'Q' + n; }).join(', ') : '') + '</p><p class="small muted">Open your book for the words. Tap a number when everyone knows that answer.</p><div class="numgrid">';
+    out += '<section class="card stack"><h2>This week</h2><p>' + (wk.fresh.length ? 'New: ' + wk.fresh.map(function (n) { return 'Q' + n; }).join(', ') : 'Every question is known.') + (wk.review.length ? '<br>Review: ' + wk.review.map(function (n) { return 'Q' + n; }).join(', ') : '') + '</p><p class="small muted">Open your book for the words. Tap a number when everyone knows that answer.</p><div class="numgrid">';
     for (var i = 1; i <= info.total; i++) out += '<button type="button" data-act="cat-known" data-k="own:' + i + '" aria-pressed="' + catKnown(info, i) + '" aria-label="Question ' + i + '">' + i + '</button>';
     return out + '</div></section>';
   }
-  out += '<section class="card"><p class="rub">New this week</p><div class="list">' + (wk.fresh.length ? wk.fresh.map(function (n) { return catRow(info, n, true); }).join('') : '<p style="padding:10px 0">Every question is known. Praise God, and keep reviewing.</p>') + '</div></section>';
-  if (wk.review.length) out += '<section class="card"><p class="rub">Review this week</p>' + wk.review.map(function (n) { return catRow(info, n, false); }).join('') + '</section>';
+  out += '<section class="card"><h2>New this week</h2><div class="list">' + (wk.fresh.length ? wk.fresh.map(function (n) { return catRow(info, n, true); }).join('') : '<p style="padding:10px 0">Every question is known. Praise God, and keep reviewing.</p>') + '</div></section>';
+  if (wk.review.length) out += '<section class="card"><h2>Review this week</h2>' + wk.review.map(function (n) { return catRow(info, n, false); }).join('') + '</section>';
   out += secHead('All ' + info.total + ' questions');
   info.sections.forEach(function (s, si) {
     var rows = '', k = 0;
@@ -1080,15 +1083,15 @@ function memRow(ref, big) {
 }
 function memoryHtml() {
   var p = pos(), b = p.block, w = p.week, learned = Object.keys(S.mem), out = '';
-  out += '<section class="card"><p class="rub">This week’s verse</p>' + memRow(w.mv, true) + '</section>';
+  out += '<section class="card"><h2>This week’s verse</h2>' + memRow(w.mv, true) + '</section>';
   if (learned.length) {
     var n = dayNumber(now()), pick = [], take = Math.min(2, learned.length);
     learned.sort(); for (var i = 0; i < take; i++) pick.push(learned[(n * take + i) % learned.length]);
-    out += '<section class="card"><p class="rub">Review today</p><div class="list">' + pick.map(function (r) { return '<div style="padding:10px 0"><details class="acc" data-id="rv' + esc(r) + '"><summary>' + esc(r) + '</summary><div class="acc-b"><p class="serif" style="font-size:17px">' + esc(verseText(r)) + '</p></div></details></div>'; }).join('') + '</div><p class="small muted">Say it first. Then open it to check.</p></section>';
+    out += '<section class="card"><h2>Review today</h2><div class="list">' + pick.map(function (r) { return '<div style="padding:10px 0"><details class="acc" data-id="rv' + esc(r) + '"><summary>' + esc(r) + '</summary><div class="acc-b"><p class="serif" style="font-size:17px">' + esc(verseText(r)) + '</p></div></details></div>'; }).join('') + '</div><p class="small muted">Say it first. Then open it to check.</p></section>';
   }
   out += secHead(b.name, 'The eight verses of this block');
   out += '<section class="card"><div class="list">' + b.weeks.map(function (x) { return memRow(x.mv, false); }).join('') + '</div></section>';
-  out += '<section class="card stack"><p class="rub">How to learn a verse</p><ul class="dots"><li>Read it aloud five times, then say it once without looking.</li><li>Write the first letter of each word and say it from the letters.</li><li>Add hand motions for little ones.</li><li>Review at the same time each day, such as breakfast.</li><li>Say old verses on the drive to church.</li></ul><p class="small muted">' + plural(learned.length, 'verse') + ' learned so far. Verses shown here are from the World English Bible unless you add your own wording.</p></section>';
+  out += '<section class="card stack"><h2>How to learn a verse</h2><ul class="dots"><li>Read it aloud five times, then say it once without looking.</li><li>Write the first letter of each word and say it from the letters.</li><li>Add hand motions for little ones.</li><li>Review at the same time each day, such as breakfast.</li><li>Say old verses on the drive to church.</li></ul><p class="small muted">' + plural(learned.length, 'verse') + ' learned so far. Verses shown here are from the World English Bible unless you add your own wording.</p></section>';
   return out;
 }
 ACT['mem-known'] = function (el) {
@@ -1184,7 +1187,7 @@ VIEWS.struggle = function () {
     '<div class="pair"><span class="rub">Put off</span><span class="rub">Put on</span><span class="off">' + esc(s.off) + '</span><span class="on">' + esc(s.on) + '</span></div><hr class="rule">' + verseBlock(s.refs[0]) +
     '<p class="small">Also: ' + s.refs.slice(1).map(function (r) { return refLink(r); }).join(' · ') + '</p></section>';
   out += '<section class="card stack"><h2>What to do now</h2><ol class="num">' + s.now.map(function (x) { return '<li><div>' + esc(x) + '</div></li>'; }).join('') + '</ol>' + (s.young ? '<p class="note">' + esc(s.young) + '</p>' : '') + '</section>';
-  out += '<section class="card stack"><p class="rub">Pray</p><p class="lead">' + esc(names(s.pray, 'our child')) + '</p>';
+  out += '<section class="card stack"><h2>Pray</h2><p class="lead">' + esc(names(s.pray, 'our child')) + '</p>';
   var kids = kidsSorted().filter(function (k) { var t = trackOf(k); return t !== 'unborn' && t !== 'adult'; });
   if (kids.length) out += '<p class="small muted">Add this to a child’s prayer list:</p><div class="chips">' + kids.map(function (k) { return '<button type="button" class="chip" data-act="pray-struggle" data-k="' + esc(k.id) + '">' + esc(k.name) + '</button>'; }).join('') + '</div>';
   out += '</section>';
